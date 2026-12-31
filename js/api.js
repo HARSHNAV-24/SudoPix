@@ -17,8 +17,13 @@
    *    - Ensure CORS allows requests from your frontend origin
    */
   const API_CONFIG = {
+<<<<<<< HEAD
     DEMO_MODE: false,
     BASE_URL: "",
+=======
+    DEMO_MODE: true,
+    BASE_URL: "http://localhost:8000",
+>>>>>>> origin/main
     SOLVE_ENDPOINT: "/api/solve",
     FORM_FIELD_NAME: "image",
     TIMEOUT_MS: 20000,
@@ -157,6 +162,7 @@
     });
   }
 
+<<<<<<< HEAD
   /** POSTs to the backend; throws an Error carrying the server's message. */
   async function post(path, body, headers) {
     const controller = new AbortController();
@@ -246,16 +252,94 @@
     });
   }
 
+=======
+  /**
+   * Sends the uploaded Sudoku image to the Python backend (POST /api/solve).
+   * Returns a normalized result object:
+   * - On success: { success: true, isDemo: boolean, original: number[][], solution: number[][] }
+   * - On failure: { success: false, error: string }
+   *
+   * @param {File} imageFile
+   * @returns {Promise<object>}
+   */
+>>>>>>> origin/main
   async function solveSudokuImage(imageFile) {
     if (API_CONFIG.DEMO_MODE) {
       return simulateDemoSolve();
     }
+<<<<<<< HEAD
     const formData = new FormData();
     formData.append(API_CONFIG.FORM_FIELD_NAME, imageFile);
     try {
       return await review(imageFile, await post("/api/recognize", formData));
     } catch (err) {
       return { success: false, error: err.name === "AbortError" ? "Scanning took too long. Please try again." : err.message };
+=======
+
+    const endpointUrl = API_CONFIG.BASE_URL.replace(/\/+$/, "") + API_CONFIG.SOLVE_ENDPOINT;
+    const formData = new FormData();
+    formData.append(API_CONFIG.FORM_FIELD_NAME, imageFile);
+
+    const controller = new AbortController();
+    const timeoutId = window.setTimeout(function () {
+      controller.abort();
+    }, API_CONFIG.TIMEOUT_MS);
+
+    try {
+      const response = await fetch(endpointUrl, {
+        method: "POST",
+        body: formData,
+        signal: controller.signal
+      });
+
+      if (!response.ok) {
+        if (response.status === 400 || response.status === 422) {
+          return {
+            success: false,
+            error: "We couldn't read that Sudoku image. Please try a clearer photo."
+          };
+        }
+        return {
+          success: false,
+          error: "Our puzzle helper is having trouble right now. Please try again in a moment."
+        };
+      }
+
+      let payload;
+      try {
+        payload = await response.json();
+      } catch (_parseErr) {
+        return {
+          success: false,
+          error: "We received an unreadable reply from the server. Please try again."
+        };
+      }
+
+      const validation = validateSolveResponse(payload);
+      if (!validation.valid) {
+        return { success: false, error: validation.error };
+      }
+
+      return {
+        success: true,
+        isDemo: false,
+        original: payload.original,
+        solution: payload.solution
+      };
+    } catch (err) {
+      if (err && err.name === "AbortError") {
+        return {
+          success: false,
+          error: "Scanning took a little too long. Please check your connection and try again."
+        };
+      }
+      return {
+        success: false,
+        error: "We couldn't reach the Sudoku solver. Make sure the server is running and try again."
+      };
+    } finally {
+      window.clearTimeout(timeoutId);
+>>>>>>> origin/main
     }
   }
 
