@@ -1,0 +1,9 @@
+tensorflow==2.22.1
+fastapi
+uvicorn
+python-multipart
+numpy
+opencv-python-headless
+pillow
+httpx
+pytest

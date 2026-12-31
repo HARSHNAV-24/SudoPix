@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SudoPix – Snap. Scan. Solve. A fun, kid-friendly interactive Sudoku image solver.">
+  <title>SudoPix – Snap. Scan. Solve.</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/logo.svg">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Dreamy Animated Pastel Sky Background -->
+  <div class="bg-scene" aria-hidden="true">
+    <div class="bg-sun-glow"></div>
+
+    <svg class="bg-wave bg-wave--top" viewBox="0 0 1440 200" fill="none" preserveAspectRatio="none">
+      <path d="M0 95C240 165 520 18 820 82C1120 146 1280 56 1440 74V0H0V95Z" fill="#FFFFFF" fill-opacity="0.52"/>
+    </svg>
+    <svg class="bg-wave bg-wave--bottom" viewBox="0 0 1440 210" fill="none" preserveAspectRatio="none">
+      <path d="M0 128C220 62 490 186 790 116C1090 46 1280 122 1440 92V210H0V128Z" fill="#FFFFFF" fill-opacity="0.6"/>
+      <path d="M0 156C280 108 600 200 940 142C1180 102 1340 138 1440 126V210H0V156Z" fill="#DFD5FF" fill-opacity="0.46"/>
+    </svg>
+
+    <!-- Five Fluffy Actively Drifting Clouds -->
+    <div class="bg-cloud bg-cloud--1"></div>
+    <div class="bg-cloud bg-cloud--2"></div>
+    <div class="bg-cloud bg-cloud--3"></div>
+    <div class="bg-cloud bg-cloud--4"></div>
+    <div class="bg-cloud bg-cloud--5"></div>
+
+    <!-- Twinkling Stars -->
+    <svg class="bg-star bg-star--1" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 1l2.8 7.6L22.5 11.5l-7.7 2.9L12 22l-2.8-7.6L1.5 11.5l7.7-2.9L12 1z"/>
+    </svg>
+    <svg class="bg-star bg-star--2" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 1l2.8 7.6L22.5 11.5l-7.7 2.9L12 22l-2.8-7.6L1.5 11.5l7.7-2.9L12 1z"/>
+    </svg>
+    <svg class="bg-star bg-star--3" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 1l2.8 7.6L22.5 11.5l-7.7 2.9L12 22l-2.8-7.6L1.5 11.5l7.7-2.9L12 1z"/>
+    </svg>
+    <svg class="bg-star bg-star--4" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 1l2.8 7.6L22.5 11.5l-7.7 2.9L12 22l-2.8-7.6L1.5 11.5l7.7-2.9L12 1z"/>
+    </svg>
+    <svg class="bg-star bg-star--5" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 1l2.8 7.6L22.5 11.5l-7.7 2.9L12 22l-2.8-7.6L1.5 11.5l7.7-2.9L12 1z"/>
+    </svg>
+
+    <!-- Colorful Floating Sudoku Mini-Tiles -->
+    <div class="bg-tile bg-tile--1">5</div>
+    <div class="bg-tile bg-tile--2">9</div>
+    <div class="bg-tile bg-tile--3">3</div>
+    <div class="bg-tile bg-tile--4">7</div>
+  </div>
+
+  <!-- Navigation Bar -->
+  <header class="site-header">
+    <nav class="navbar" aria-label="Primary navigation">
+      <a class="brand" href="index.html" aria-label="SudoPix Home">
+        <img class="brand-logo" src="assets/icons/logo.svg" alt="" width="46" height="46">
+        <span class="brand-text">
+          <span class="brand-name">Sudo<span class="brand-accent">Pix</span></span>
+          <span class="brand-tagline">Snap. Scan. Solve.</span>
+        </span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a class="nav-link is-active" href="index.html" aria-current="page">Home</a></li>
+        <li><button class="nav-link" type="button" data-open-modal="how-it-works-modal">How It Works</button></li>
+        <li><button class="nav-link" type="button" data-open-modal="about-modal">About</button></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Main Two-Column Hero -->
+  <main id="main-content" class="site-main">
+    <section class="hero" aria-label="Sudoku image upload">
+      <!-- Left Side: Speech Bubble & Interactive Animated 3D-Style Robot Mascot -->
+      <div class="mascot-panel">
+        <div class="speech-bubble" id="speech-bubble" role="status" aria-live="polite">
+          <p class="speech-title" id="speech-title">Hi! I'm Sudo, your Sudoku buddy! 👋</p>
+          <p class="speech-subtitle" id="speech-subtitle">Upload a Sudoku photo and let's solve it together!</p>
+        </div>
+
+        <button class="robot-stage" id="robot-stage" type="button" data-mood="idle" aria-label="Tap Sudo the robot for a fun cheer">
+          <span class="robot-burst" aria-hidden="true">
+            <span class="tap-spark tap-spark--1"></span>
+            <span class="tap-spark tap-spark--2"></span>
+            <span class="tap-spark tap-spark--3"></span>
+            <span class="tap-spark tap-spark--4"></span>
+            <span class="tap-spark tap-spark--5"></span>
+            <span class="tap-spark tap-spark--6"></span>
+          </span>
+
+          <svg class="robot-svg" viewBox="0 0 300 320" fill="none" aria-hidden="true">
+            <defs>
+              <radialGradient id="rb3d-head" cx="38%" cy="22%" r="72%">
+                <stop offset="0%" stop-color="#FFFFFF"/>
+                <stop offset="56%" stop-color="#F6F5FA"/>
+                <stop offset="84%" stop-color="#E1DCEB"/>
+                <stop offset="100%" stop-color="#C9C3D8"/>
+              </radialGradient>
+              <radialGradient id="rb3d-body" cx="36%" cy="24%" r="74%">
+                <stop offset="0%" stop-color="#FFFFFF"/>
+                <stop offset="58%" stop-color="#F4F3F9"/>
+                <stop offset="86%" stop-color="#DCD7E8"/>
+                <stop offset="100%" stop-color="#C3BDD2"/>
+              </radialGradient>
+              <linearGradient id="rb3d-screen" x1="82" y1="62" x2="218" y2="176" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#1E2538"/>
+                <stop offset="48%" stop-color="#0D111C"/>
+                <stop offset="100%" stop-color="#1A1830"/>
+              </linearGradient>
+              <linearGradient id="rb3d-metal" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#9BA0B0"/>
+                <stop offset="50%" stop-color="#6B7080"/>
+                <stop offset="100%" stop-color="#454957"/>
+              </linearGradient>
+              <linearGradient id="rb3d-metal-v" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#B4B8C7"/>
+                <stop offset="45%" stop-color="#6D7282"/>
+                <stop offset="100%" stop-color="#3F4352"/>
+              </linearGradient>
+              <radialGradient id="rb3d-ball" cx="34%" cy="30%" r="70%">
+                <stop offset="0%" stop-color="#FFFFFF"/>
+                <stop offset="70%" stop-color="#E6E4F0"/>
+                <stop offset="100%" stop-color="#BFC0D0"/>
+              </radialGradient>
+              <linearGradient id="rb3d-cyan" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#B6F8FF"/>
+                <stop offset="55%" stop-color="#47D1FF"/>
+                <stop offset="100%" stop-color="#1A9BFF"/>
+              </linearGradient>
+              <radialGradient id="rb3d-shadow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#6948D6" stop-opacity="0.28"/>
+                <stop offset="65%" stop-color="#6948D6" stop-opacity="0.1"/>
+                <stop offset="100%" stop-color="#6948D6" stop-opacity="0"/>
+              </radialGradient>
+              <filter id="rb3d-glow" x="-40%" y="-40%" width="180%" height="180%">
+                <feGaussianBlur stdDeviation="3.6" result="blur"/>
+                <feMerge>
+                  <feMergeNode in="blur"/>
+                  <feMergeNode in="SourceGraphic"/>
+                </feMerge>
+              </filter>
+            </defs>
+
+            <!-- Soft bouncing ground shadow -->
+            <ellipse class="robot-shadow" cx="152" cy="296" rx="74" ry="13" fill="url(#rb3d-shadow)"/>
+
+            <!-- Entire bouncing robot body -->
+            <g class="robot-float-group">
+              <!-- Lifted hopping leg -->
+              <g class="robot-leg-hop">
+                <rect x="115" y="226" width="18" height="32" rx="9" fill="url(#rb3d-metal)"/>
+                <circle cx="124" cy="244" r="9.5" fill="#4D5161" stroke="#8C91A1" stroke-width="2"/>
+                <ellipse cx="118" cy="264" rx="22" ry="13" fill="url(#rb3d-head)" stroke="#C8C3D6" stroke-width="2"/>
+                <ellipse cx="118" cy="272" rx="19" ry="5" fill="#4A4E5E"/>
+                <ellipse cx="111" cy="259" rx="9" ry="4" fill="#FFFFFF" opacity="0.85"/>
+              </g>
+
+              <!-- Standing leg -->
+              <g transform="rotate(-10 170 232)">
+                <rect x="161" y="226" width="18" height="40" rx="9" fill="url(#rb3d-metal)"/>
+                <circle cx="170" cy="250" r="9.5" fill="#4D5161" stroke="#8C91A1" stroke-width="2"/>
+                <ellipse cx="174" cy="274" rx="23" ry="13" fill="url(#rb3d-head)" stroke="#C8C3D6" stroke-width="2"/>
+                <ellipse cx="174" cy="282" rx="20" ry="5.5" fill="#4A4E5E"/>
+                <ellipse cx="167" cy="269" rx="9" ry="4" fill="#FFFFFF" opacity="0.85"/>
+              </g>
+
+              <!-- Outstretched waving arm (right) -->
+              <g class="robot-arm-open">
+                <circle cx="198" cy="194" r="11" fill="#4D5161"/>
+                <path d="M201 190L230 202L224 214L195 202Z" fill="url(#rb3d-metal-v)"/>
+                <circle cx="229" cy="208" r="8.5" fill="#505464"/>
+                <path d="M232 204L248 193L254 203L237 215Z" fill="url(#rb3d-metal-v)"/>
+                <ellipse cx="256" cy="196" rx="13" ry="14" fill="url(#rb3d-head)" stroke="#CFC9DC" stroke-width="1.8"/>
+                <ellipse cx="249" cy="181" rx="5.5" ry="9" transform="rotate(-24 249 181)" fill="url(#rb3d-head)" stroke="#CFC9DC" stroke-width="1.5"/>
+                <ellipse cx="268" cy="187" rx="8.5" ry="4.8" transform="rotate(-12 268 187)" fill="url(#rb3d-head)" stroke="#CFC9DC" stroke-width="1.5"/>
+                <ellipse cx="270" cy="196" rx="8.5" ry="4.8" fill="url(#rb3d-head)" stroke="#CFC9DC" stroke-width="1.5"/>
+                <ellipse cx="267" cy="205" rx="7.5" ry="4.5" transform="rotate(18 267 205)" fill="url(#rb3d-head)" stroke="#CFC9DC" stroke-width="1.5"/>
+              </g>
+
+              <!-- Raised thumbs-up cheering arm (left) -->
+              <g class="robot-arm-thumb">
+                <circle cx="102" cy="192" r="11" fill="#4D5161"/>
+                <path d="M98 187L72 170L65 181L91 198Z" fill="url(#rb3d-metal-v)"/>
+                <circle cx="67" cy="173" r="8.5" fill="#505464"/>
+                <path d="M62 170L53 142L66 138L75 166Z" fill="url(#rb3d-metal-v)"/>
+                <ellipse cx="59" cy="139" rx="11" ry="6" transform="rotate(-16 59 139)" fill="#4D5161"/>
+                <ellipse cx="54" cy="127" rx="15" ry="13" fill="url(#rb3d-head)" stroke="#CFC9DC" stroke-width="1.8"/>
+                <rect x="38" y="118" width="16" height="7" rx="3.5" fill="url(#rb3d-head)" stroke="#C9C3D8" stroke-width="1.4"/>
+                <rect x="37" y="125" width="17" height="7" rx="3.5" fill="url(#rb3d-head)" stroke="#C9C3D8" stroke-width="1.4"/>
+                <rect x="39" y="132" width="15" height="6.5" rx="3.2" fill="url(#rb3d-head)" stroke="#C9C3D8" stroke-width="1.4"/>
+                <rect x="52" y="99" width="12.5" height="24" rx="6.25" transform="rotate(-6 58 111)" fill="url(#rb3d-head)" stroke="#CFC9DC" stroke-width="1.8"/>
+                <ellipse cx="56" cy="105" rx="2.5" ry="5" fill="#FFFFFF" opacity="0.9"/>
+              </g>
+
+              <!-- Chubby rounded torso with glowing cyan core ring -->
+              <g transform="rotate(-5 150 202)">
+                <rect x="102" y="164" width="96" height="78" rx="38" fill="url(#rb3d-body)" stroke="#CFC8DE" stroke-width="2.2"/>
+                <path d="M150 206v35" stroke="#BDB6CC" stroke-width="1.4" opacity="0.6"/>
+                <ellipse cx="132" cy="180" rx="22" ry="8" fill="#FFFFFF" opacity="0.82"/>
+                <g class="robot-core-ring">
+                  <circle cx="147" cy="204" r="19" fill="#32384A" stroke="#C5C2D4" stroke-width="2.5"/>
+                  <circle cx="147" cy="204" r="14" stroke="url(#rb3d-cyan)" stroke-width="4.2" fill="#171E30" filter="url(#rb3d-glow)"/>
+                </g>
+              </g>
+
+              <!-- Neck ring -->
+              <ellipse cx="150" cy="166" rx="24" ry="10" fill="#464A5A"/>
+              <ellipse cx="150" cy="162" rx="18" ry="6" fill="#292D3B"/>
+
+              <!-- Bobbing Head Group -->
+              <g class="robot-head-group">
+                <!-- Left Antenna -->
+                <g class="robot-antenna-left">
+                  <path d="M114 50L106 27" stroke="url(#rb3d-metal-v)" stroke-width="5.5" stroke-linecap="round"/>
+                  <circle cx="104" cy="22" r="9.5" fill="url(#rb3d-ball)" stroke="#D1CCDE" stroke-width="1.5"/>
+                </g>
+
+                <!-- Right Antenna -->
+                <g class="robot-antenna-right">
+                  <path d="M188 52L200 30" stroke="url(#rb3d-metal-v)" stroke-width="5.5" stroke-linecap="round"/>
+                  <circle cx="203" cy="25" r="9.5" fill="url(#rb3d-ball)" stroke="#D1CCDE" stroke-width="1.5"/>
+                </g>
+
+                <!-- Left ear cup -->
+                <rect x="65" y="88" width="18" height="42" rx="9" fill="url(#rb3d-metal-v)" stroke="#494D5E" stroke-width="1.5"/>
+                <ellipse class="robot-ear-glow" cx="70" cy="109" rx="3.2" ry="13" stroke="url(#rb3d-cyan)" stroke-width="2.8" fill="#172033" filter="url(#rb3d-glow)"/>
+
+                <!-- Right ear cup -->
+                <rect x="217" y="88" width="18" height="42" rx="9" fill="url(#rb3d-metal-v)" stroke="#494D5E" stroke-width="1.5"/>
+                <ellipse class="robot-ear-glow" cx="230" cy="109" rx="3.2" ry="13" stroke="url(#rb3d-cyan)" stroke-width="2.8" fill="#172033" filter="url(#rb3d-glow)"/>
+
+                <!-- Wide rounded glossy head -->
+                <rect x="74" y="48" width="152" height="118" rx="46" fill="url(#rb3d-head)" stroke="#D2CCE0" stroke-width="2.4"/>
+                <path d="M104 60c24-8 68-8 92 0" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" opacity="0.92"/>
+                <path d="M150 49v10" stroke="#A7A3B8" stroke-width="1.8" stroke-linecap="round"/>
+
+                <!-- Glossy dark face screen -->
+                <rect x="92" y="68" width="116" height="80" rx="28" fill="url(#rb3d-screen)" stroke="#383E54" stroke-width="3.5"/>
+                <path d="M110 78c18-5 44-6 66-2" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity="0.14"/>
+
+                <!-- Expression: Idle (Joyful glowing cyan ^ ^ eyes + big open smile) -->
+                <g class="robot-expr-idle" filter="url(#rb3d-glow)">
+                  <g class="robot-eyes-blink">
+                    <path d="M112 103c4-14 23-14 27 0" stroke="url(#rb3d-cyan)" stroke-width="7.2" stroke-linecap="round" fill="none"/>
+                    <path d="M161 103c4-14 23-14 27 0" stroke="url(#rb3d-cyan)" stroke-width="7.2" stroke-linecap="round" fill="none"/>
+                  </g>
+                  <path d="M126 116c10 5 38 5 48 0c-2 22-46 22-48 0z" fill="#0A1D38" stroke="url(#rb3d-cyan)" stroke-width="3.5" stroke-linejoin="round"/>
+                  <ellipse cx="150" cy="130" rx="13" ry="5.2" fill="#3CCBFF" opacity="0.88"/>
+                </g>
+
+                <!-- Expression: Dragging Over (excited big round eyes!) -->
+                <g class="robot-expr-drag" filter="url(#rb3d-glow)">
+                  <circle cx="126" cy="100" r="12" fill="url(#rb3d-cyan)"/>
+                  <circle cx="122" cy="96" r="4" fill="#FFFFFF"/>
+                  <circle cx="174" cy="100" r="12" fill="url(#rb3d-cyan)"/>
+                  <circle cx="170" cy="96" r="4" fill="#FFFFFF"/>
+                  <ellipse cx="150" cy="124" rx="10" ry="8" fill="#3CCBFF"/>
+                </g>
+
+                <!-- Expression: Happy / Ready / Cheering -->
+                <g class="robot-expr-happy" filter="url(#rb3d-glow)">
+                  <path d="M110 104c4-16 25-16 30 0" stroke="url(#rb3d-cyan)" stroke-width="7.5" stroke-linecap="round" fill="none"/>
+                  <path d="M160 104c4-16 25-16 30 0" stroke="url(#rb3d-cyan)" stroke-width="7.5" stroke-linecap="round" fill="none"/>
+                  <path d="M123 115c11 6 43 6 54 0c-2 26-52 26-54 0z" fill="#0A1D38" stroke="url(#rb3d-cyan)" stroke-width="3.8" stroke-linejoin="round"/>
+                  <ellipse cx="150" cy="132" rx="15" ry="6" fill="#47D8FF" opacity="0.92"/>
+                </g>
+
+                <!-- Expression: Scanning -->
+                <g class="robot-expr-scan" filter="url(#rb3d-glow)">
+                  <rect x="106" y="94" width="88" height="17" rx="8.5" fill="#0B1830" stroke="#38C6F4" stroke-width="2"/>
+                  <g class="robot-scan-beam">
+                    <rect x="131" y="96.5" width="38" height="12" rx="6" fill="#47D1FF"/>
+                    <rect x="140" y="99" width="20" height="7" rx="3.5" fill="#FFFFFF"/>
+                  </g>
+                  <path d="M137 125h26" stroke="url(#rb3d-cyan)" stroke-width="4.5" stroke-linecap="round"/>
+                </g>
+
+                <!-- Expression: Error -->
+                <g class="robot-expr-error">
+                  <path d="M116 94l18 16M134 94l-18 16" stroke="#FF9EC4" stroke-width="5" stroke-linecap="round"/>
+                  <path d="M166 94l18 16M184 94l-18 16" stroke="#FF9EC4" stroke-width="5" stroke-linecap="round"/>
+                  <path d="M134 129c7-8 25-8 32 0" stroke="#FF9EC4" stroke-width="4.5" stroke-linecap="round"/>
+                </g>
+              </g>
+            </g>
+
+            <!-- Ambient twinkling sparkles around Sudo -->
+            <path class="robot-ambient-spark" d="M26 76l3.2 7.8 7.8 3.2-7.8 3.2-3.2 7.8-3.2-7.8-7.8-3.2 7.8-3.2L26 76z" fill="#FFD478"/>
+            <path class="robot-ambient-spark robot-ambient-spark--2" d="M268 78l2.8 6.4 6.4 2.8-6.4 2.8-2.8 6.4-2.8-6.4-6.4-2.8 6.4-2.8L268 78z" fill="#38C6F4"/>
+            <circle class="robot-ambient-spark" cx="262" cy="138" r="5" fill="#FF9EC4" opacity="0.9"/>
+          </svg>
+
+          <span class="robot-tap-hint">Tap Sudo for a high-five! ✨</span>
+        </button>
+      </div>
+
+      <!-- Right Side: Playful Upload Card -->
+      <div class="upload-panel">
+        <h1 class="sr-only">SudoPix – Upload a Sudoku Image to Solve</h1>
+
+        <div class="fun-steps-bar" aria-hidden="true">
+          <span class="fun-pill fun-pill--snap">📸 1. Snap</span>
+          <span class="fun-pill fun-pill--scan">🔍 2. Scan</span>
+          <span class="fun-pill fun-pill--solve">🎉 3. Solve</span>
+        </div>
+
+        <div class="upload-card">
+          <!-- Initial Upload Dropzone -->
+          <div class="dropzone" id="dropzone" role="region" aria-label="Image drop area">
+            <div class="upload-icon-circle" aria-hidden="true">
+              <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 17.58A5 5 0 0 0 18 8h-1.26A8 8 0 1 0 4 16.25"/>
+                <polyline points="16 16 12 12 8 16"/>
+                <line x1="12" y1="12" x2="12" y2="21"/>
+              </svg>
+            </div>
+
+            <h2 class="upload-title">Upload Sudoku Image</h2>
+            <p class="upload-desc">Drag and drop your puzzle here or pick a photo to start!</p>
+
+            <button class="btn btn-primary" type="button" id="choose-image-btn">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="4"/>
+                <circle cx="8.5" cy="8.5" r="1.5"/>
+                <path d="M21 15l-5-5L5 21"/>
+              </svg>
+              <span>Choose Image</span>
+            </button>
+
+            <div class="format-chips" aria-label="Supported image formats">
+              <span class="format-chip">JPG</span>
+              <span class="format-chip">JPEG</span>
+              <span class="format-chip">PNG</span>
+              <span class="format-chip">WEBP</span>
+              <span class="format-chip">Max 10 MB</span>
+            </div>
+          </div>
+
+          <!-- Uploaded Image Preview State -->
+          <div class="preview-state" id="preview-state" hidden>
+            <div class="preview-header">
+              <h2 class="preview-label">Ready to Scan</h2>
+              <span class="ready-pill">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="20 6 9 17 4 12"/>
+                </svg>
+                <span>Looks great!</span>
+              </span>
+            </div>
+
+            <div class="preview-frame" id="preview-frame">
+              <img class="preview-img" id="preview-img" src="" alt="Preview of your uploaded Sudoku puzzle">
+
+              <div class="scan-overlay" id="scan-overlay" hidden aria-live="polite">
+                <div class="scan-line" aria-hidden="true"></div>
+                <div class="scan-status-pill">
+                  <span class="spinner" aria-hidden="true"></span>
+                  <span id="scan-status-text">Scanning your Sudoku...</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="file-meta">
+              <div class="file-meta-main">
+                <span class="file-meta-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                    <polyline points="14 2 14 8 20 8"/>
+                  </svg>
+                </span>
+                <span class="file-name" id="file-name">puzzle.png</span>
+              </div>
+              <span class="file-size" id="file-size">0 KB</span>
+            </div>
+
+            <button class="btn btn-primary btn-block" type="button" id="scan-solve-btn">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 7V5a2 2 0 0 1 2-2h2"/>
+                <path d="M17 3h2a2 2 0 0 1 2 2v2"/>
+                <path d="M21 17v2a2 2 0 0 1-2 2h-2"/>
+                <path d="M7 21H5a2 2 0 0 1-2-2v-2"/>
+                <line x1="7" y1="12" x2="17" y2="12"/>
+              </svg>
+              <span>Scan &amp; Solve</span>
+            </button>
+
+            <div class="preview-actions-secondary">
+              <button class="btn btn-ghost" type="button" id="change-image-btn">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                  <polyline points="17 8 12 3 7 8"/>
+                  <line x1="12" y1="3" x2="12" y2="15"/>
+                </svg>
+                <span>Change Image</span>
+              </button>
+              <button class="btn btn-danger-soft" type="button" id="remove-image-btn">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="3 6 5 6 21 6"/>
+                  <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
+                  <path d="M10 11v6M14 11v6"/>
+                </svg>
+                <span>Remove Image</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Hidden File Inputs -->
+          <input
+            type="file"
+            id="file-input"
+            class="sr-only"
+            accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
+            aria-label="Choose a Sudoku image file"
+          >
+          <input
+            type="file"
+            id="camera-input"
+            class="sr-only"
+            accept="image/jpeg,image/png,image/webp,image/*"
+            capture="environment"
+            aria-label="Take a photo of a Sudoku puzzle"
+          >
+        </div>
+
+        <!-- Secondary Camera Button Below Upload Card -->
+        <div class="upload-sub-actions">
+          <button class="btn btn-secondary btn-camera" type="button" id="take-photo-btn">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+              <circle cx="12" cy="13" r="4"/>
+            </svg>
+            <span>Take a Photo</span>
+          </button>
+        </div>
+
+        <!-- Accessible Validation / Status Message -->
+        <div class="feedback-banner feedback-banner--error" id="upload-feedback" role="alert" aria-live="assertive" hidden>
+          <svg class="feedback-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"/>
+            <line x1="12" y1="8" x2="12" y2="12"/>
+            <line x1="12" y1="16" x2="12.01" y2="16"/>
+          </svg>
+          <span id="upload-feedback-text"></span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p><strong>SudoPix</strong> &bull; Snap. Scan. Solve.</p>
+  </footer>
+
+  <!-- How It Works Modal -->
+  <div class="modal-backdrop" id="how-it-works-modal" role="dialog" aria-modal="true" aria-labelledby="how-modal-title" hidden>
+    <div class="modal-dialog">
+      <button class="modal-close" type="button" data-close-modal aria-label="Close How It Works dialog">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"/>
+          <line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+
+      <h2 class="modal-title" id="how-modal-title">How It Works</h2>
+      <p class="modal-subtitle">Solve any Sudoku in four simple steps with Sudo!</p>
+
+      <ol class="steps-list">
+        <li class="step-item">
+          <span class="step-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="17 8 12 3 7 8"/>
+              <line x1="12" y1="3" x2="12" y2="15"/>
+            </svg>
+          </span>
+          <div class="step-content">
+            <h3>1. Upload a Sudoku image</h3>
+            <p>Drag and drop a picture, choose a file, or snap a photo with your camera.</p>
+          </div>
+        </li>
+        <li class="step-item">
+          <span class="step-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="4"/>
+              <circle cx="8.5" cy="8.5" r="1.5"/>
+              <path d="M21 15l-5-5L5 21"/>
+            </svg>
+          </span>
+          <div class="step-content">
+            <h3>2. Preview your puzzle</h3>
+            <p>Double-check that your Sudoku grid is clear and easy to read.</p>
+          </div>
+        </li>
+        <li class="step-item">
+          <span class="step-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/>
+              <line x1="7" y1="12" x2="17" y2="12"/>
+            </svg>
+          </span>
+          <div class="step-content">
+            <h3>3. Scan the Sudoku</h3>
+            <p>Tap Scan &amp; Solve and watch Sudo scan the grid for you.</p>
+          </div>
+        </li>
+        <li class="step-item">
+          <span class="step-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"/>
+            </svg>
+          </span>
+          <div class="step-content">
+            <h3>4. View the solved result</h3>
+            <p>See the completed 9 × 9 Sudoku and download it as a neat PNG image.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </div>
+
+  <!-- About Modal -->
+  <div class="modal-backdrop" id="about-modal" role="dialog" aria-modal="true" aria-labelledby="about-modal-title" hidden>
+    <div class="modal-dialog">
+      <button class="modal-close" type="button" data-close-modal aria-label="Close About dialog">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"/>
+          <line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+
+      <h2 class="modal-title" id="about-modal-title">About SudoPix</h2>
+
+      <div class="about-hero">
+        <img class="about-robot" src="assets/images/robot.svg" alt="Sudo, the SudoPix robot mascot" width="118" height="126">
+        <div class="about-brand-stack">
+          <div class="about-brand-row">
+            <img class="about-logo" src="assets/icons/logo.svg" alt="" width="40" height="40">
+            <span class="brand-name">Sudo<span class="brand-accent">Pix</span></span>
+          </div>
+          <span class="brand-tagline">Snap. Scan. Solve.</span>
+        </div>
+      </div>
+
+      <p class="about-copy">
+        SudoPix is a friendly Sudoku image-solving assistant designed to make Sudoku easier and more enjoyable. Upload a puzzle, scan it, and view the solution in a clean and interactive environment.
+      </p>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/upload.js"></script>
+</body>
+</html>
